@@ -47,13 +47,13 @@
 - [x] Create placeholder lesson pages for all topics
 
 ## Phase 3: Algorithm Playground - Bubble Sort
-- [ ] Workspace layout (breadcrumb, title, intro, difficulty, visualization, controls, explanations, pseudocode, complexity, input editor)
-- [ ] Visualization (animated bars/tiles, state distinctions, labels, legend)
-- [ ] Playback controls (play, pause, next, previous, restart, speed, custom input, random)
-- [ ] Architecture (algorithm logic, typed events, playback state, visualization rendering, lesson content)
-- [ ] Input validation (sorted, reverse, duplicates, single element, limits)
-- [ ] Educational content (what/why, comparison/swap counts, current pass, pseudocode sync, complexity)
-- [ ] Verify algorithm correctness, playback, rewind, input changes, restart
+- [x] Workspace layout (breadcrumb, title, intro, difficulty, visualization, controls, explanations, pseudocode, complexity, input editor)
+- [x] Visualization (animated bars/tiles, state distinctions, labels, legend)
+- [x] Playback controls (play, pause, next, previous, restart, speed, custom input, random)
+- [x] Architecture (algorithm logic, typed events, playback state, visualization rendering, lesson content)
+- [x] Input validation (sorted, reverse, duplicates, single element, limits)
+- [x] Educational content (what/why, comparison/swap counts, current pass, pseudocode sync, complexity)
+- [x] Verify algorithm correctness, playback, rewind, input changes, restart
 
 ## Phase 4: Motion Design System
 - [ ] CSS transitions for small interactions
