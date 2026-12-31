@@ -25,6 +25,9 @@ const languageColors: Record<string, string> = {
   go: '#00ADD8',
 };
 
+// Allowlist of supported languages for security
+const allowedLanguages = new Set(Object.keys(languageColors));
+
 export const CodePanel = forwardRef<HTMLDivElement, CodePanelProps>(
   ({ className, code, language = 'text', lineNumbers = true, highlightLine, theme = 'light', showCopyButton = true, maxHeight = '400px', ...props }, ref) => {
     const [copied, setCopied] = useState(false);
@@ -34,6 +37,10 @@ export const CodePanel = forwardRef<HTMLDivElement, CodePanelProps>(
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }, [code]);
+
+    // Validate language against allowlist to prevent CSS injection
+    const safeLanguage = allowedLanguages.has(language.toLowerCase()) ? language.toLowerCase() : 'text';
+    const badgeColor = languageColors[safeLanguage] || 'var(--color-muted)';
 
     const lines = code.split('\n');
 
@@ -55,7 +62,7 @@ export const CodePanel = forwardRef<HTMLDivElement, CodePanelProps>(
               {language && (
                 <span
                   className="text-xs font-medium px-2 py-0.5 rounded text-white"
-                  style={{ backgroundColor: languageColors[language.toLowerCase()] || 'var(--color-muted)' }}
+                  style={{ backgroundColor: badgeColor }}
                 >
                   {language}
                 </span>

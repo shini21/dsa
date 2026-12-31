@@ -14,6 +14,7 @@ import {
   ChevronDown,
   Play,
   BookOpen,
+  BarChart2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -30,12 +31,13 @@ export function TopNavigation({ onMenuClick, onToggleCollapse, isSidebarCollapse
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
-  const userMenuRef = useRef<HTMLDivElement>(null);
+  const userMenuButtonRef = useRef<HTMLButtonElement>(null);
+  const userMenuDropdownRef = useRef<HTMLDivElement>(null);
   const notificationsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
+      if (userMenuDropdownRef.current && !userMenuDropdownRef.current.contains(e.target as Node)) {
         setShowUserMenu(false);
       }
       if (notificationsRef.current && !notificationsRef.current.contains(e.target as Node)) {
@@ -230,11 +232,11 @@ export function TopNavigation({ onMenuClick, onToggleCollapse, isSidebarCollapse
           {/* User Menu */}
           <div className="relative">
             <button
+              ref={userMenuButtonRef}
               onClick={() => setShowUserMenu(!showUserMenu)}
               className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-[var(--color-paper-dark)] transition-colors"
               aria-label="User menu"
               aria-expanded={showUserMenu}
-              ref={userMenuRef}
             >
               <div className="w-8 h-8 rounded-full bg-[var(--color-primary-bg)] flex items-center justify-center">
                 <User className="w-5 h-5 text-[var(--color-primary)]" aria-hidden="true" />
@@ -251,11 +253,11 @@ export function TopNavigation({ onMenuClick, onToggleCollapse, isSidebarCollapse
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 150 }}
                   className="absolute right-0 top-full mt-2 w-48 bg-[var(--color-bg-elevated)] border border-[var(--color-border-default)] rounded-lg shadow-lg overflow-hidden z-[100]"
-                  ref={userMenuRef}
+                  ref={userMenuDropdownRef}
                 >
                   <div className="p-3 border-b border-[var(--color-border-default)]">
-                    <p className="font-medium text-[var(--color-text-primary)]">Shini21</p>
-                    <p className="text-sm text-[var(--color-text-secondary)]">shreyas.1251080063@vit.edu</p>
+                    <p className="font-medium text-[var(--color-text-primary)]">Learner</p>
+                    <p className="text-sm text-[var(--color-text-secondary)]">user@example.com</p>
                   </div>
                   <nav className="py-1">
                     <Link

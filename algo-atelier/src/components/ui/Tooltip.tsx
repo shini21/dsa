@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 
 export interface TooltipProps {
   children: ReactNode;
-  content: ReactNode;
+  content: string; // Restricted to string for security (prevents XSS)
   position?: 'top' | 'bottom' | 'left' | 'right';
   delay?: number;
   className?: string;
@@ -17,7 +17,7 @@ export function Tooltip({ children, content, position = 'top', delay = 200, clas
   const [isVisible, setIsVisible] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const [positionStyle, setPositionStyle] = useState<React.CSSProperties>({});
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const triggerRef = useRef<HTMLElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
 

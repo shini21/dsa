@@ -22,11 +22,13 @@ export interface TabsProps {
 export function Tabs({ tabs, activeTab, onChange, variant = 'line', className }: TabsProps) {
   const tabsRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLDivElement>(null);
-  const [indicatorStyle, setIndicatorStyle] = useState({ width: 0, transform: 'translateX(0)' });
+  const [indicatorStyle, setIndicatorStyle] = useState<{ width: string; transform: string }>({ width: '0px', transform: 'translateX(0)' });
 
   const updateIndicator = () => {
     if (!tabsRef.current || !indicatorRef.current) return;
-    const activeButton = tabsRef.current.querySelector(`[data-tab-id="${activeTab}"]`) as HTMLElement;
+    // Use CSS.escape to safely escape the selector (prevents XSS via selector injection)
+    const escapedTabId = CSS.escape(activeTab);
+    const activeButton = tabsRef.current.querySelector(`[data-tab-id="${escapedTabId}"]`) as HTMLElement;
     if (activeButton) {
       const rect = activeButton.getBoundingClientRect();
       const containerRect = tabsRef.current.getBoundingClientRect();

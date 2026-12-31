@@ -73,7 +73,7 @@ export function StatusIndicator({ status, variant = 'dot', label, className, siz
   return (
     <span
       className={cn(variantStyles[variant], sizeStyles[size][variant], className)}
-      style={{ '--status-color': color }}
+      style={{ backgroundColor: `color-mix(in srgb, ${color} 15%, transparent)`, color: color, borderColor: `color-mix(in srgb, ${color} 30%, transparent)` } as React.CSSProperties}
       aria-label={displayLabel}
     >
       <span
