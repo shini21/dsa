@@ -71,15 +71,15 @@
 
 ## Phase 5: Expand Algorithm Library
 ### 5A - Sorting
-- [ ] Bubble Sort
-- [ ] Selection Sort
-- [ ] Insertion Sort
-- [ ] Merge Sort (splitting/merging)
-- [ ] Quick Sort (pivot/partitioning)
+- [x] Bubble Sort
+- [x] Selection Sort
+- [x] Insertion Sort
+- [x] Merge Sort (splitting/merging)
+- [x] Quick Sort (pivot/partitioning)
 
 ### 5B - Searching
-- [ ] Linear Search
-- [ ] Binary Search (validate sorted input)
+- [x] Linear Search
+- [x] Binary Search (validate sorted input)
 
 ### 5C - Data Structures
 - [ ] Stack (push/pop)
@@ -93,13 +93,13 @@
 - [ ] Graph presets
 
 ### Shared lesson format
-- [ ] Introduction
-- [ ] Visualization
-- [ ] Interactive playback
-- [ ] Pseudocode
-- [ ] Step explanations
-- [ ] Complexity
-- [ ] Practical example
+- [x] Introduction
+- [x] Visualization
+- [x] Interactive playback
+- [x] Pseudocode
+- [x] Step explanations
+- [x] Complexity
+- [x] Practical example
 - [ ] Knowledge check
 
 ## Phase 6: Make Learning Genuinely Fun
