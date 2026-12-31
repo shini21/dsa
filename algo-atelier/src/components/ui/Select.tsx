@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef, SelectHTMLAttributes } from 'react';
+import { forwardRef, SelectHTMLAttributes, useId } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface SelectOption {
@@ -19,7 +19,8 @@ export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   ({ className, label, helperText, error, options, placeholder, id, disabled, required, ...props }, ref) => {
-    const selectId = id || `select-${Math.random().toString(36).slice(2, 9)}`;
+    const generatedId = useId();
+    const selectId = id || generatedId;
     const helperId = helperText ? `${selectId}-helper` : undefined;
     const errorId = error ? `${selectId}-error` : undefined;
 

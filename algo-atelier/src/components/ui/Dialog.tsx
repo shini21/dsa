@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, ReactNode } from 'react';
+import { useEffect, useState, useId, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -32,8 +32,8 @@ export function Dialog({
   className,
 }: DialogProps) {
   const [isMounted, setIsMounted] = useState(false);
-  const titleId = title ? `dialog-title-${Math.random().toString(36).slice(2, 9)}` : undefined;
-  const descriptionId = description ? `dialog-desc-${Math.random().toString(36).slice(2, 9)}` : undefined;
+  const titleId = useId();
+  const descriptionId = useId();
 
   useEffect(() => {
     setIsMounted(true);

@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 export interface ProgressIndicatorProps {
   value?: number; // 0-100, undefined = indeterminate
   size?: 'sm' | 'md' | 'lg';
-  variant?: 'primary' | 'accent';
+  variant?: 'primary' | 'accent' | 'secondary';
   className?: string;
   'aria-label'?: string;
 }
@@ -22,11 +22,13 @@ export function ProgressIndicator({ value, size = 'md', variant = 'primary', cla
 
   const variantStyles = {
     primary: 'bg-[var(--color-primary)]',
+    secondary: 'bg-[var(--color-secondary)]',
     accent: 'bg-[var(--color-accent)]',
   };
 
   const trackStyles = {
     primary: 'bg-[var(--color-primary-bg)]',
+    secondary: 'bg-[var(--color-secondary-bg)]',
     accent: 'bg-[var(--color-accent-bg)]',
   };
 
