@@ -56,18 +56,18 @@
 - [x] Verify algorithm correctness, playback, rewind, input changes, restart
 
 ## Phase 4: Motion Design System
-- [ ] CSS transitions for small interactions
-- [ ] Framer Motion for layout/element movement
-- [ ] Sorting animations (value movement)
-- [ ] Searching animations (range contraction)
-- [ ] Stack animations (push/pop)
-- [ ] Queue animations (FIFO)
-- [ ] Tree animations (insertion/traversal)
-- [ ] Graph animations (node/edge highlighting)
-- [ ] Interaction details (button feedback, panel transitions, focus states, easing, timing)
-- [ ] Accessibility (prefers-reduced-motion, instant transitions)
-- [ ] Performance (transform/opacity, pause on hidden)
-- [ ] Verify animation continuity, interrupted playback, fast stepping, reduced motion
+- [x] CSS transitions for small interactions
+- [x] Framer Motion for layout/element movement
+- [x] Sorting animations (value movement)
+- [x] Searching animations (range contraction)
+- [x] Stack animations (push/pop)
+- [x] Queue animations (FIFO)
+- [x] Tree animations (insertion/traversal)
+- [x] Graph animations (node/edge highlighting)
+- [x] Interaction details (button feedback, panel transitions, focus states, easing, timing)
+- [x] Accessibility (prefers-reduced-motion, instant transitions)
+- [x] Performance (transform/opacity, pause on hidden)
+- [x] Verify animation continuity, interrupted playback, fast stepping, reduced motion
 
 ## Phase 5: Expand Algorithm Library
 ### 5A - Sorting

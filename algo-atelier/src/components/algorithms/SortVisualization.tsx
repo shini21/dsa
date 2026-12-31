@@ -3,6 +3,8 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { SortStep } from '@/lib/algorithms/bubble-sort';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { transitions } from '@/lib/motion';
 
 interface SortVisualizationProps {
   step: SortStep;
@@ -12,6 +14,7 @@ interface SortVisualizationProps {
 
 export function SortVisualization({ step, maxValue, className }: SortVisualizationProps) {
   const { array, indices, type } = step;
+  const reducedMotion = useReducedMotion();
 
   // Determine the state of each element
   const getElementState = (index: number) => {
@@ -21,9 +24,55 @@ export function SortVisualization({ step, maxValue, className }: SortVisualizati
       if (type === 'mark_sorted') return 'sorted';
       if (type === 'mark_current') return 'current';
     }
-    // Check if this index was marked sorted in previous steps
-    // We'll track this through the sorted indices in the step
     return 'default';
+  };
+
+  const getAnimateProps = (state: string) => {
+    const baseTransition = reducedMotion ? transitions.fast : transitions.springBouncy;
+    const color = getColorForState(state);
+
+    switch (state) {
+      case 'comparing':
+        return {
+          backgroundColor: color,
+          scaleY: 1.05,
+          transition: baseTransition,
+        };
+      case 'swapping':
+        return {
+          backgroundColor: color,
+          scaleY: 1.1,
+          transition: baseTransition,
+        };
+      case 'sorted':
+        return {
+          backgroundColor: color,
+          scale: 1,
+          transition: baseTransition,
+        };
+      case 'current':
+        return {
+          backgroundColor: color,
+          scale: 1,
+          transition: baseTransition,
+        };
+      default:
+        return {
+          backgroundColor: color,
+          scale: 1,
+          transition: baseTransition,
+        };
+    }
+  };
+
+  const getColorForState = (state: string): string => {
+    switch (state) {
+      case 'comparing': return 'var(--color-viz-comparing)';
+      case 'swapping': return 'var(--color-viz-swapping)';
+      case 'sorted': return 'var(--color-viz-sorted)';
+      case 'current': return 'var(--color-viz-current)';
+      default: return 'var(--color-viz-default)';
+    }
   };
 
   return (
@@ -37,53 +86,27 @@ export function SortVisualization({ step, maxValue, className }: SortVisualizati
           {array.map((value, index) => {
             const state = getElementState(index);
             const heightPercent = (value / maxValue) * 100;
-            const isSorted = state === 'sorted' || (step.type === 'complete' || step.type === 'mark_sorted');
-
-            let bgColor = 'var(--color-viz-default)';
-            let borderColor = 'transparent';
-            let scale = 1;
-
-            switch (state) {
-              case 'comparing':
-                bgColor = 'var(--color-viz-comparing)';
-                borderColor = 'var(--color-viz-comparing)';
-                scale = 1.05;
-                break;
-              case 'swapping':
-                bgColor = 'var(--color-viz-swapping)';
-                borderColor = 'var(--color-viz-swapping)';
-                scale = 1.1;
-                break;
-              case 'sorted':
-                bgColor = 'var(--color-viz-sorted)';
-                borderColor = 'var(--color-viz-sorted)';
-                break;
-              case 'current':
-                bgColor = 'var(--color-viz-current)';
-                borderColor = 'var(--color-viz-current)';
-                break;
-            }
 
             return (
               <motion.div
                 key={`${index}-${value}-${step.type}`}
                 layout
-                className="flex flex-col items-center flex-1 min-w-0 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+                className="flex flex-col items-center flex-1 min-w-0"
                 style={{ height: `${heightPercent}%`, minHeight: '20px' }}
-                initial={{ opacity: 0, scale: 0.8, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.8, y: -20 }}
-                transition={{ duration: 300, ease: [0.34, 1.56, 0.64, 1] }}
+                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.8, y: 20 }}
+                animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.8, y: -20 }}
+                transition={reducedMotion ? transitions.fast : { duration: 0.3, ease: [0.34, 1.56, 0.64, 1] }}
               >
-                <div
+                <motion.div
                   className="w-full rounded-t relative overflow-hidden"
                   style={{
                     height: '100%',
-                    backgroundColor: bgColor,
-                    borderColor: borderColor,
-                    transform: `scaleY(${scale})`,
                     transformOrigin: 'bottom',
                   }}
+                  initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scaleY: 0.5 }}
+                  animate={getAnimateProps(state)}
+                  transition={reducedMotion ? transitions.fast : transitions.springBouncy}
                 >
                   <span
                     className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 text-xs sm:text-sm font-mono font-medium text-[var(--color-text-primary)] whitespace-nowrap"
@@ -91,7 +114,7 @@ export function SortVisualization({ step, maxValue, className }: SortVisualizati
                   >
                     {value}
                   </span>
-                </div>
+                </motion.div>
                 <span className="mt-2 text-xs text-[var(--color-text-muted)] font-mono">{index}</span>
               </motion.div>
             );
@@ -146,6 +169,8 @@ const bubbleSortPseudocode = [
 ];
 
 export function Pseudocode({ currentLine, className }: PseudocodeProps) {
+  const reducedMotion = useReducedMotion();
+
   return (
     <div className={cn('font-mono text-sm bg-[var(--color-paper)] rounded-xl p-4 overflow-x-auto', className)}>
       <pre className="text-[var(--color-text-primary)]">
@@ -158,9 +183,9 @@ export function Pseudocode({ currentLine, className }: PseudocodeProps) {
                 ? 'bg-[var(--color-primary-bg)] text-[var(--color-primary)] rounded px-1 -mx-1 font-semibold'
                 : 'text-[var(--color-text-secondary)]'
             )}
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: index * 0.05, duration: 200 }}
+            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, x: -10 }}
+            animate={reducedMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
+            transition={reducedMotion ? { duration: 0 } : { delay: index * 0.05, duration: 200 }}
           >
             {line}
           </motion.span>
@@ -176,8 +201,15 @@ interface StepExplanationProps {
 }
 
 export function StepExplanation({ step, className }: StepExplanationProps) {
+  const reducedMotion = useReducedMotion();
+
   return (
-    <div className={cn('bg-[var(--color-bg-elevated)] border border-[var(--color-border-default)] rounded-xl p-5', className)}>
+    <motion.div
+      className={cn('bg-[var(--color-bg-elevated)] border border-[var(--color-border-default)] rounded-xl p-5', className)}
+      initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={reducedMotion ? { duration: 0 } : { duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
+    >
       <h3 className="font-semibold text-[var(--color-text-primary)] mb-3">What's Happening</h3>
       <p className="text-[var(--color-text-secondary)] leading-relaxed">{step.description}</p>
 
@@ -198,6 +230,6 @@ export function StepExplanation({ step, className }: StepExplanationProps) {
           )}
         </div>
       )}
-    </div>
+    </motion.div>
   );
 }
